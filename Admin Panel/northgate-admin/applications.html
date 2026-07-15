@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Applications | Northgate Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+
+<body>
+
+    <div class="admin-wrapper">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <div class="logo-icon">N</div>
+
+                <h2>Northgate</h2>
+
+            </div>
+
+            <nav>
+
+                <ul>
+
+                    <li>
+                        <i data-lucide="layout-dashboard"></i>
+                        Dashboard
+                    </li>
+
+                    <li class="active">
+                        <i data-lucide="file-text"></i>
+                        Applications
+                    </li>
+
+                    <li>
+                        <i data-lucide="users"></i>
+                        Students
+                    </li>
+
+                    <li>
+                        <i data-lucide="credit-card"></i>
+                        Payments
+                    </li>
+
+                    <li>
+                        <i data-lucide="folder"></i>
+                        Documents
+                    </li>
+
+                    <li>
+                        <i data-lucide="settings"></i>
+                        Settings
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </aside>
+
+        <!-- ===========================================
+APPLICATION DRAWER
+=========================================== -->
+
+        <div class="drawer-overlay"></div>
+
+        <div class="application-drawer">
+
+            <div class="drawer-header">
+
+                <h2>Application Details</h2>
+
+                <button class="close-drawer">
+                    ✕
+                </button>
+
+            </div>
+
+            <div class="drawer-body">
+
+                <div class="profile-box">
+
+                    <img src="https://i.pravatar.cc/150?img=5" alt="Student">
+
+                    <h3 id="drawerName">John Smith</h3>
+
+                    <p id="drawerApplication">Application #NG1001</p>
+
+                    <span class="profile-status">
+                        ● Approved
+                    </span>
+
+                    <div class="profile-meta">
+
+                        <div>
+
+                            <small>Assigned To</small>
+
+                            <strong>Admin 01</strong>
+
+                        </div>
+
+                        <div>
+
+                            <small>Last Update</small>
+
+                            <strong>Today, 11:42 AM</strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="summary-grid">
+
+                    <div class="summary-item">
+
+                        <small>Application</small>
+
+                        <strong>#NG1001</strong>
+
+                    </div>
+
+                    <div class="summary-item">
+
+                        <small>Payment</small>
+
+                        <strong class="approved-text">Paid</strong>
+
+                    </div>
+
+                    <div class="summary-item">
+
+                        <small>Province</small>
+
+                        <strong>Ontario</strong>
+
+                    </div>
+
+                    <div class="summary-item">
+
+                        <small>Status</small>
+
+                        <strong class="approved-text">Approved</strong>
+
+                    </div>
+
+                </div>
+                <div class="status-card">
+
+                    <div class="status-header">
+
+                        <h3>Application Status</h3>
+
+                        <span class="status approved" id="currentStatus">
+                            Approved
+                        </span>
+
+                    </div>
+
+                    <select id="statusSelect">
+
+                        <option value="approved">Approved</option>
+
+                        <option value="pending">Pending Review</option>
+
+                        <option value="rejected">Rejected</option>
+
+                        <option value="processing">Processing</option>
+
+                    </select>
+
+                    <button id="updateStatusBtn" class="primary-btn">
+
+                        Update Status
+
+                    </button>
+
+                </div>
+
+                <div class="drawer-tabs">
+
+                    <button class="tab-btn active" data-tab="overview">Overview</button>
+
+                    <button class="tab-btn" data-tab="documents">Documents</button>
+
+                    <button class="tab-btn" data-tab="payments">Payments</button>
+
+                    <button class="tab-btn" data-tab="timeline">Timeline</button>
+
+                </div>
+                <div class="tab-content active" id="overview">
+
+                    <div class="info-grid">
+
+                        <div>
+
+                            <small>Email</small>
+
+                            <h4 id="drawerEmail">john@email.com</h4>
+
+                        </div>
+
+                        <div>
+
+                            <small>Phone</small>
+
+                            <h4>+1 647-000-0000</h4>
+
+                        </div>
+
+                        <div>
+
+                            <small>Province</small>
+
+                            <h4 id="drawerProvince">Ontario</h4>
+
+                        </div>
+
+                        <div>
+
+                            <small>Package</small>
+
+                            <h4 id="drawerPackage">Full Licence</h4>
+
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <h3>Payment</h3>
+
+                    <div class="payment-summary">
+
+                        <div>
+
+                            <span>Total</span>
+
+                            <strong id="drawerAmount">$599</strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Status</span>
+
+                            <strong class="approved-text">Paid</strong>
+
+                        </div>
+
+                    </div>
+                    <div class="tab-content" id="documents">
+
+                        <h3>Uploaded Documents</h3>
+
+                        <div class="document-card">
+
+                            <div class="document-left">
+
+                                <div class="document-icon">
+
+                                    📄
+
+                                </div>
+
+                                <div>
+
+                                    <h4>Passport.pdf</h4>
+
+                                    <small>Uploaded : 12 Jul 2026</small>
+
+                                </div>
+
+                            </div>
+
+                            <div class="document-actions">
+
+                                <button class="doc-view">
+
+                                    View
+
+                                </button>
+
+                                <button class="doc-download">
+
+                                    Download
+
+                                </button>
+
+                                <button class="doc-verify">
+
+                                    Verify
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="document-card">
+
+                            <div class="document-left">
+
+                                <div class="document-icon">
+
+                                    📄
+
+                                </div>
+
+                                <div>
+
+                                    <h4>Driving Licence.pdf</h4>
+
+                                    <small>Uploaded : 12 Jul 2026</small>
+
+                                </div>
+
+                            </div>
+
+                            <div class="document-actions">
+
+                                <button class="doc-view">
+
+                                    View
+
+                                </button>
+
+                                <button class="doc-download">
+
+                                    Download
+
+                                </button>
+
+                                <button class="doc-verify">
+
+                                    Verify
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="document-card">
+
+                            <div class="document-left">
+
+                                <div class="document-icon">
+
+                                    📄
+
+                                </div>
+
+                                <div>
+
+                                    <h4>CPR Certificate.pdf</h4>
+
+                                    <small>Uploaded : 12 Jul 2026</small>
+
+                                </div>
+
+                            </div>
+
+                            <div class="document-actions">
+
+                                <button class="doc-view">
+
+                                    View
+
+                                </button>
+
+                                <button class="doc-download">
+
+                                    Download
+
+                                </button>
+
+                                <button class="doc-verify">
+
+                                    Verify
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="tab-content" id="payments">
+                        <h3>Payment History</h3>
+
+                        <table class="payment-table">
+
+                            <thead>
+
+                                <tr data-name="John Smith" data-email="john@email.com" data-id="#NG1001"
+                                    data-province="Ontario" data-package="Full Licence" data-amount="$599">
+
+                                    <th>Invoice</th>
+                                    <th>Date</th>
+                                    <th>Method</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr data-name="David Lee" data-email="david@email.com" data-id="#NG1002"
+                                    data-province="Alberta" data-package="Training" data-amount="$299">
+
+                                    <td>#INV1025</td>
+
+                                    <td>10 Jul 2026</td>
+
+                                    <td>Credit Card</td>
+
+                                    <td>$599</td>
+
+                                    <td>
+
+                                        <span class="status approved">
+
+                                            Paid
+
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+
+                                <tr data-name="Emily Watson" data-email="emily@email.com" data-id="#NG1003"
+                                    data-province="British Columbia" data-package="Application Only" data-amount="$149">
+
+                                    <td>#INV1044</td>
+
+                                    <td>18 Jul 2026</td>
+
+                                    <td>Visa</td>
+
+                                    <td>$99</td>
+
+                                    <td>
+
+                                        <span class="status pending">
+
+                                            Pending
+
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <div class="tab-content" id="timeline">
+
+                        <h3>Application Progress</h3>
+
+                        <div class="progress-tracker">
+
+                            <div class="progress-step completed">
+
+                                <div class="step-circle">
+                                    ✓
+                                </div>
+
+                                <div class="step-content">
+
+                                    <h4>Account Created</h4>
+
+                                    <span>10 Jul 2026</span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="progress-step completed">
+
+                                <div class="step-circle">
+                                    ✓
+                                </div>
+
+                                <div class="step-content">
+
+                                    <h4>Payment Completed</h4>
+
+                                    <span>11 Jul 2026</span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="progress-step completed">
+
+                                <div class="step-circle">
+                                    ✓
+                                </div>
+
+                                <div class="step-content">
+
+                                    <h4>Documents Uploaded</h4>
+
+                                    <span>12 Jul 2026</span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="progress-step active">
+
+                                <div class="step-circle">
+                                    4
+                                </div>
+
+                                <div class="step-content">
+
+                                    <h4>Training Started</h4>
+
+                                    <span>In Progress</span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="progress-step">
+
+                                <div class="step-circle">
+                                    5
+                                </div>
+
+                                <div class="step-content">
+
+                                    <h4>Exam Booking</h4>
+
+                                    <span>Pending</span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="progress-step">
+
+                                <div class="step-circle">
+                                    6
+                                </div>
+
+                                <div class="step-content">
+
+                                    <h4>Licence Issued</h4>
+
+                                    <span>Pending</span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <h3>Application Timeline</h3>
+                        <div class="timeline">
+
+                            <div class="timeline-item">
+
+                                <span class="circle"></span>
+
+                                <div>
+
+                                    <h4>Application Submitted</h4>
+
+                                    <small>10 Jul 2026</small>
+
+                                </div>
+
+                            </div>
+
+                            <div class="timeline-item">
+
+                                <span class="circle"></span>
+
+                                <div>
+
+                                    <h4>Payment Received</h4>
+
+                                    <small>11 Jul 2026</small>
+
+                                </div>
+
+                            </div>
+
+                            <div class="timeline-item">
+
+                                <span class="circle"></span>
+
+                                <div>
+
+                                    <h4>Documents Verified</h4>
+
+                                    <small>13 Jul 2026</small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <hr>
+
+                        <h3>Internal Notes</h3>
+
+                        <div class="notes-box">
+
+                            <textarea placeholder="Write internal notes here..."></textarea>
+
+                            <button class="save-note-btn">
+
+                                Save Note
+
+                            </button>
+
+                        </div>
+
+                        <div class="drawer-actions">
+
+                            <button class="approve-btn">
+                                Approve
+                            </button>
+
+                            <button class="reject-btn">
+                                Reject
+                            </button>
+
+                        </div>
+                        <div class="drawer-footer">
+
+                            <button class="secondary-btn">
+
+                                Download PDF
+
+                            </button>
+
+                            <button class="primary-btn">
+
+                                Edit Application
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+        <!-- Main -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="search">
+
+                    <i data-lucide="search"></i>
+
+                    <input type="text" placeholder="Search application...">
+
+                </div>
+
+            </header>
+
+            <section class="dashboard">
+
+                <!-- 1st dashboard -->
+                <div class="page-title">
+
+                    <div>
+
+                        <h1>Applications</h1>
+
+                        <p>Manage all student applications</p>
+
+                    </div>
+
+                    <button class="primary-btn">
+
+                        + New Application
+
+                    </button>
+
+                </div>
+                <!-- 2nd dashboard -->
+                <div class="filter-bar">
+
+                    <input type="text" placeholder="Search by name, email or application ID">
+
+                    <select>
+
+                        <option>All Provinces</option>
+
+                        <option>Ontario</option>
+
+                        <option>Alberta</option>
+
+                        <option>British Columbia</option>
+
+                        <option>Manitoba</option>
+
+                    </select>
+
+                    <select>
+
+                        <option>All Status</option>
+
+                        <option>Pending</option>
+
+                        <option>Approved</option>
+
+                        <option>Rejected</option>
+
+                    </select>
+
+                    <button>
+
+                        Filter
+
+                    </button>
+
+                </div>
+                <div class="table-card">
+                    <div class="bulk-action-bar">
+
+                        <div class="bulk-left">
+
+                            <strong id="selectedCount">
+
+                                0
+
+                            </strong>
+
+                            Applications Selected
+
+                        </div>
+
+                        <div class="bulk-right">
+
+                            <button class="bulk-approve">
+
+                                Approve
+
+                            </button>
+
+                            <button class="bulk-reject">
+
+                                Reject
+
+                            </button>
+
+                            <button class="bulk-delete">
+
+                                Delete
+
+                            </button>
+
+                            <button class="bulk-export">
+
+                                Export
+
+                            </button>
+
+                        </div>
+
+                    </div>
+                    <div class="table-toolbar">
+
+                        <div class="left-tools">
+
+                            <label>
+
+                                <input type="checkbox" id="selectAll">
+
+                                Select All
+
+                            </label>
+
+                        </div>
+
+                        <div class="right-tools">
+
+                            <button class="outline-btn">
+                                Export
+                            </button>
+
+                            <button class="outline-btn">
+                                Download CSV
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th><input type="checkbox" id="selectAll"></th>
+
+                                <th>Application ID</th>
+
+                                <th>Student</th>
+
+                                <th>Province</th>
+
+                                <th>Package</th>
+
+                                <th>Payment</th>
+
+                                <th>Status</th>
+
+                                <th>Date</th>
+
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td><input type="checkbox" class="row-check"></td>
+
+                                <td>#NG1001</td>
+
+                                <td>
+
+                                    <div class="user-info">
+
+                                        <img src="https://i.pravatar.cc/60?img=5">
+
+                                        <div>
+
+                                            <h4>John Smith</h4>
+
+                                            <span>john@email.com</span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>Ontario</td>
+
+                                <td>Full Licence</td>
+
+                                <td>
+
+                                    <span class="status approved">
+                                        Paid
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <span class="status approved">
+                                        Approved
+                                    </span>
+
+                                </td>
+
+                                <td>15 Jul 2026</td>
+
+                                <td>
+
+                                    <button class="action-btn">
+
+                                        View
+
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td><input type="checkbox" class="row-check"></td>
+
+                                <td>#NG1002</td>
+
+                                <td>
+
+                                    <div class="user-info">
+
+                                        <img src="https://i.pravatar.cc/60?img=8">
+
+                                        <div>
+
+                                            <h4>David Lee</h4>
+
+                                            <span>david@email.com</span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>Alberta</td>
+
+                                <td>Training</td>
+
+                                <td>
+
+                                    <span class="status pending">
+
+                                        Pending
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <span class="status pending">
+
+                                        Review
+
+                                    </span>
+
+                                </td>
+
+                                <td>14 Jul 2026</td>
+
+                                <td>
+
+                                    <button class="action-btn">
+
+                                        View
+
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td><input type="checkbox" class="row-check"></td>
+
+                                <td>#NG1003</td>
+
+                                <td>
+
+                                    <div class="user-info">
+
+                                        <img src="https://i.pravatar.cc/60?img=11">
+
+                                        <div>
+
+                                            <h4>Emily Watson</h4>
+
+                                            <span>emily@email.com</span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>British Columbia</td>
+
+                                <td>Application Only</td>
+
+                                <td>
+
+                                    <span class="status approved">
+
+                                        Paid
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <span class="status rejected">
+
+                                        Rejected
+
+                                    </span>
+
+                                </td>
+
+                                <td>13 Jul 2026</td>
+
+                                <td>
+
+                                    <button class="action-btn">
+
+                                        View
+
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+                <div class="table-footer">
+
+                    <div class="table-info">
+
+                        Showing <strong>1-10</strong> of <strong>256</strong> Applications
+
+                    </div>
+
+                    <div class="pagination">
+
+                        <button class="page-btn">
+                            ❮
+                        </button>
+
+                        <button class="page-btn active">
+                            1
+                        </button>
+
+                        <button class="page-btn">
+                            2
+                        </button>
+
+                        <button class="page-btn">
+                            3
+                        </button>
+
+                        <button class="page-btn">
+                            4
+                        </button>
+
+                        <button class="page-btn">
+                            ❯
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+    <div class="document-modal">
+
+        <div class="document-preview">
+
+            <div class="preview-header">
+
+                <h3>Passport.pdf</h3>
+
+                <button class="close-preview">
+
+                    ✕
+
+                </button>
+
+            </div>
+
+            <div class="preview-body">
+
+                <div class="fake-document">
+
+                    PDF Preview
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <script>
+
+        lucide.createIcons();
+
+    </script>
+    <script src="assets/js/app.js"></script>
+
+</body>
+
+</html>

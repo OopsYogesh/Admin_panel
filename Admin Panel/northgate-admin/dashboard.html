@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Northgate Admin</title>
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+
+<body>
+
+    <div class="admin-wrapper">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    N
+                </div>
+
+                <h2>Northgate</h2>
+
+            </div>
+
+            <nav>
+
+                <ul>
+
+                    <li class="active">
+                        <i data-lucide="layout-dashboard"></i>
+                        Dashboard
+                    </li>
+
+                    <li>
+                        <i data-lucide="file-text"></i>
+                        Applications
+                    </li>
+
+                    <li>
+                        <i data-lucide="users"></i>
+                        Students
+                    </li>
+
+                    <li>
+                        <i data-lucide="credit-card"></i>
+                        Payments
+                    </li>
+
+                    <li>
+                        <i data-lucide="folder"></i>
+                        Documents
+                    </li>
+
+                    <li>
+                        <i data-lucide="book-open"></i>
+                        Courses
+                    </li>
+
+                    <li>
+                        <i data-lucide="calendar"></i>
+                        Exam Booking
+                    </li>
+
+                    <li>
+                        <i data-lucide="bar-chart-3"></i>
+                        Reports
+                    </li>
+
+                    <li>
+                        <i data-lucide="settings"></i>
+                        Settings
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </aside>
+
+        <!-- Main -->
+
+        <main class="main-content">
+
+            <!-- Header -->
+
+            <header class="topbar">
+
+                <div class="search">
+
+                    <i data-lucide="search"></i>
+
+                    <input type="text" placeholder="Search applications, users, invoices...">
+
+                </div>
+
+                <div class="top-right">
+
+                    <button class="notification">
+
+                        <i data-lucide="bell"></i>
+
+                    </button>
+
+                    <div class="profile">
+
+                        <img src="https://i.pravatar.cc/100" alt="">
+
+                        <div>
+
+                            <h4>Admin</h4>
+
+                            <span>Super Admin</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- Dashboard Content -->
+
+            <section class="dashboard">
+                <!-- Heading -->
+
+                <div class="page-title">
+
+                    <div>
+
+                        <h1>Dashboard</h1>
+
+                        <p>Welcome back, Admin 👋</p>
+
+                    </div>
+
+                </div>
+
+                <!-- Statistics -->
+
+                <div class="stats-grid">
+
+                    <!-- Card -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <div class="stat-icon green">
+
+                                <i data-lucide="file-text"></i>
+
+                            </div>
+
+                            <span class="badge success">
+                                +12%
+                            </span>
+
+                        </div>
+
+                        <h2>1,284</h2>
+
+                        <p>Total Applications</p>
+
+                    </div>
+
+                    <!-- Card -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <div class="stat-icon blue">
+
+                                <i data-lucide="users"></i>
+
+                            </div>
+
+                            <span class="badge success">
+                                +8%
+                            </span>
+
+                        </div>
+
+                        <h2>965</h2>
+
+                        <p>Active Students</p>
+
+                    </div>
+
+                    <!-- Card -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <div class="stat-icon orange">
+
+                                <i data-lucide="wallet"></i>
+
+                            </div>
+
+                            <span class="badge success">
+                                +18%
+                            </span>
+
+                        </div>
+
+                        <h2>$84,530</h2>
+
+                        <p>Total Revenue</p>
+
+                    </div>
+
+                    <!-- Card -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <div class="stat-icon red">
+
+                                <i data-lucide="clock-3"></i>
+
+                            </div>
+
+                            <span class="badge danger">
+                                48
+                            </span>
+
+                        </div>
+
+                        <h2>48</h2>
+
+                        <p>Pending Reviews</p>
+
+                    </div>
+
+                </div>
+                <!-- Analytics Row -->
+
+                <div class="analytics-grid">
+
+                    <!-- Revenue Chart -->
+
+                    <div class="chart-card">
+
+                        <div class="card-header">
+
+                            <h3>Revenue Overview</h3>
+
+                            <select>
+                                <option>2026</option>
+                                <option>2025</option>
+                            </select>
+
+                        </div>
+
+                        <canvas id="revenueChart"></canvas>
+
+                    </div>
+
+                    <!-- Recent Activity -->
+
+                    <div class="activity-card">
+
+                        <div class="card-header">
+
+                            <h3>Recent Activity</h3>
+
+                        </div>
+
+                        <div class="activity-list">
+
+                            <div class="activity-item">
+
+                                <div class="dot green"></div>
+
+                                <div>
+
+                                    <h4>Payment Received</h4>
+
+                                    <span>John Smith • $599</span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="activity-item">
+
+                                <div class="dot blue"></div>
+
+                                <div>
+
+                                    <h4>Application Approved</h4>
+
+                                    <span>Ontario License</span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="activity-item">
+
+                                <div class="dot orange"></div>
+
+                                <div>
+
+                                    <h4>Document Uploaded</h4>
+
+                                    <span>Passport Updated</span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="activity-item">
+
+                                <div class="dot red"></div>
+
+                                <div>
+
+                                    <h4>Payment Failed</h4>
+
+                                    <span>Invoice #2547</span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                <!-- ===========================
+                              RECENT APPLICATIONS
+                           ============================ -->
+
+                <div class="table-card">
+
+                    <div class="card-header">
+
+                        <h3>Recent Applications</h3>
+
+                        <a href="#">View All</a>
+
+                    </div>
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+                                <th>Student</th>
+                                <th>Province</th>
+                                <th>Package</th>
+                                <th>Payment</th>
+                                <th>Status</th>
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>#NG1025</td>
+
+                                <td>
+
+                                    <div class="user-info">
+
+                                        <img src="https://i.pravatar.cc/100?img=1">
+
+                                        <div>
+
+                                            <h4>John Smith</h4>
+
+                                            <span>john@email.com</span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>Ontario</td>
+
+                                <td>Full Licence</td>
+
+                                <td>$599</td>
+
+                                <td>
+
+                                    <span class="status approved">
+                                        Approved
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <div class="action-dropdown">
+
+                                        <button class="action-toggle">
+
+                                            ⋮
+
+                                        </button>
+
+                                        <div class="dropdown-menu">
+
+                                            <button class="view-btn">
+
+                                                👁 View
+
+                                            </button>
+
+                                            <button>
+
+                                                ✏ Edit
+
+                                            </button>
+
+                                            <button>
+
+                                                ✅ Approve
+
+                                            </button>
+
+                                            <button>
+
+                                                ❌ Reject
+
+                                            </button>
+
+                                            <button class="delete-btn">
+
+                                                🗑 Delete
+
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>#NG1026</td>
+
+                                <td>
+
+                                    <div class="user-info">
+
+                                        <img src="https://i.pravatar.cc/100?img=2">
+
+                                        <div>
+
+                                            <h4>David Lee</h4>
+
+                                            <span>david@email.com</span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>Alberta</td>
+
+                                <td>Training</td>
+
+                                <td>$299</td>
+
+                                <td>
+
+                                    <span class="status pending">
+                                        Pending
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <div class="action-dropdown">
+
+                                        <button class="action-toggle">
+
+                                            ⋮
+
+                                        </button>
+
+                                        <div class="dropdown-menu">
+
+                                            <button class="view-btn">
+
+                                                👁 View
+
+                                            </button>
+
+                                            <button>
+
+                                                ✏ Edit
+
+                                            </button>
+
+                                            <button>
+
+                                                ✅ Approve
+
+                                            </button>
+
+                                            <button>
+
+                                                ❌ Reject
+
+                                            </button>
+
+                                            <button class="delete-btn">
+
+                                                🗑 Delete
+
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>#NG1027</td>
+
+                                <td>
+
+                                    <div class="user-info">
+
+                                        <img src="https://i.pravatar.cc/100?img=3">
+
+                                        <div>
+
+                                            <h4>Emily Watson</h4>
+
+                                            <span>emily@email.com</span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>BC</td>
+
+                                <td>Application</td>
+
+                                <td>$149</td>
+
+                                <td>
+
+                                    <span class="status rejected">
+                                        Rejected
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <div class="action-dropdown">
+
+                                        <button class="action-toggle">
+
+                                            ⋮
+
+                                        </button>
+
+                                        <div class="dropdown-menu">
+
+                                            <button class="view-btn">
+
+                                                👁 View
+
+                                            </button>
+
+                                            <button>
+
+                                                ✏ Edit
+
+                                            </button>
+
+                                            <button>
+
+                                                ✅ Approve
+
+                                            </button>
+
+                                            <button>
+
+                                                ❌ Reject
+
+                                            </button>
+
+                                            <button class="delete-btn">
+
+                                                🗑 Delete
+
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- ==========================================
+BOTTOM GRID
+========================================== -->
+
+                <div class="bottom-grid">
+
+                    <!-- Latest Payments -->
+
+                    <div class="payment-card">
+
+                        <div class="card-header">
+
+                            <h3>Latest Payments</h3>
+
+                            <a href="#">View All</a>
+
+                        </div>
+
+                        <div class="payment-list">
+
+                            <div class="payment-item">
+
+                                <div class="payment-user">
+
+                                    <img src="https://i.pravatar.cc/100?img=12">
+
+                                    <div>
+
+                                        <h4>John Smith</h4>
+
+                                        <span>Invoice #INV-1025</span>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="payment-right">
+
+                                    <strong>$599</strong>
+
+                                    <small class="approved">Paid</small>
+
+                                </div>
+
+                            </div>
+
+                            <div class="payment-item">
+
+                                <div class="payment-user">
+
+                                    <img src="https://i.pravatar.cc/100?img=15">
+
+                                    <div>
+
+                                        <h4>Emily Watson</h4>
+
+                                        <span>Invoice #INV-1026</span>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="payment-right">
+
+                                    <strong>$299</strong>
+
+                                    <small class="pending">Pending</small>
+
+                                </div>
+
+                            </div>
+
+                            <div class="payment-item">
+
+                                <div class="payment-user">
+
+                                    <img src="https://i.pravatar.cc/100?img=20">
+
+                                    <div>
+
+                                        <h4>David Lee</h4>
+
+                                        <span>Invoice #INV-1027</span>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="payment-right">
+
+                                    <strong>$149</strong>
+
+                                    <small class="approved">Paid</small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Quick Actions -->
+
+                    <div class="quick-card">
+
+                        <div class="card-header">
+
+                            <h3>Quick Actions</h3>
+
+                        </div>
+
+                        <div class="quick-grid">
+
+                            <button>➕ New Application</button>
+
+                            <button>👤 Add Student</button>
+
+                            <button>💳 Record Payment</button>
+
+                            <button>📄 Upload Document</button>
+
+                            <button>📚 Add Course</button>
+
+                            <button>📈 Generate Report</button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                <!-- sectiona here  -->
+
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+
+        lucide.createIcons();
+
+    </script>
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="assets/js/dashboard.js"></script>
+
+</html>
